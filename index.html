@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Finite Automata Lab</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">δ</span><span>FA<span class="brand-light">LAB</span></span></div>
+    <span class="top-tag">THEORY OF COMPUTATION · MINI PROJECT</span>
+  </header>
+
+  <main class="shell">
+    <section class="intro">
+      <div class="intro-copy">
+        <p class="kicker">INTERACTIVE LEARNING TOOL</p>
+        <h1>Finite Automata<br><span>Simulator</span></h1>
+        <p class="intro-text">Write a DFA rule in simple English, enter a binary string, and see whether the string is accepted with a step-by-step visual simulation.</p>
+        <div class="intro-chips"><span>TYPE YOUR DFA RULE</span><span>LIVE DIAGRAM</span><span>STEP-BY-STEP</span></div>
+      </div>
+      <div class="intro-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="node node-a">q₀</div><div class="node node-b">q₁</div><div class="node node-c">q₂</div>
+        <div class="orbit-line"></div><div class="art-caption">STATE<br>TRANSITIONS</div>
+      </div>
+    </section>
+
+    <section class="panel setup-panel">
+      <div class="panel-head"><div><p class="eyebrow">01 / CONFIGURE</p><h2>Define your DFA rule</h2></div><span class="live-pill"><i></i> READY</span></div>
+      <div class="form-grid">
+        <label class="field"><span>Your DFA rule <small>(describe the pattern)</small></span>
+          <input id="ruleInput" type="text" placeholder="e.g. String ending with 011" autocomplete="off" spellcheck="false">
+        </label>
+        <label class="field"><span>Input string <small>(binary only: 0 and 1)</small></span>
+          <input id="inputString" type="text" placeholder="e.g. 11011" autocomplete="off" spellcheck="false">
+        </label>
+      </div>
+      <p class="rule-help">Supported rule formats: <b>starting with</b>, <b>ending with</b>, or <b>containing</b> a binary pattern. Example: “String ending with 011”.</p>
+      <div class="actions"><button class="btn btn-primary" id="checkBtn">Check full string <span>↗</span></button><button class="btn btn-ghost" id="resetBtn">Reset</button></div>
+      <p id="errorMessage" class="error" role="alert" aria-live="polite"></p>
+      <div id="result" class="result neutral" aria-live="polite"><span class="result-dot"></span><span>Enter a binary string to begin.</span></div>
+    </section>
+
+    <section class="panel tuple-panel">
+      <div class="panel-head"><div><p class="eyebrow">02 / MATHEMATICAL MODEL</p><h2>Formal representation</h2></div><span class="mini-tag">5-TUPLE</span></div>
+      <div class="tuple-formula">M = ( Q, <span>Σ</span>, <span>δ</span>, q₀, F )</div>
+      <div class="tuple-grid">
+        <div class="tuple-item"><b>Q</b><span>Set of states</span><strong id="tupleQ">—</strong></div>
+        <div class="tuple-item"><b>Σ</b><span>Input alphabet</span><strong>{0, 1}</strong></div>
+        <div class="tuple-item"><b>δ</b><span>Transition function</span><strong>Q × Σ → Q</strong></div>
+        <div class="tuple-item"><b>q₀</b><span>Initial state</span><strong id="tupleStart">—</strong></div>
+        <div class="tuple-item"><b>F</b><span>Final state(s)</span><strong id="tupleFinal">—</strong></div>
+      </div>
+      <p class="tuple-note">The five values together define the selected Deterministic Finite Automaton.</p>
+    </section>
+
+    <section class="panel diagram-panel">
+      <div class="panel-head"><div><p class="eyebrow">03 / VISUALIZATION</p><h2>DFA state diagram</h2></div><span class="mini-tag">UPDATES PER STEP</span></div>
+      <div class="diagram-legend"><span><i class="legend-start"></i> Start state</span><span><i class="legend-final"></i> Final state</span><span><i class="legend-current"></i> Current state</span><span><i class="legend-edge"></i> Current transition</span></div>
+      <div class="diagram-frame"><svg id="dfaDiagram" role="img" aria-label="DFA state diagram"></svg></div>
+      <p class="diagram-help">Press <b>Next Step</b> to move the highlighted state and transition forward by exactly one input symbol.</p>
+    </section>
+
+    <section class="panel simulation-panel">
+      <div class="panel-head"><div><p class="eyebrow">04 / EXECUTION</p><h2>Step-by-step simulation</h2></div><span class="mini-tag">1 SYMBOL AT A TIME</span></div>
+      <div class="step-top"><div><span class="step-label">CURRENT ACTION</span><h3 id="stepInfo">Ready to start at the initial state.</h3></div><div id="stepCounter" class="step-count">0 / 0</div></div>
+      <div class="progress"><div id="progressBar"></div></div>
+      <div class="actions step-actions">
+        <button class="btn btn-ghost" id="previousBtn">← Previous</button>
+        <button class="btn btn-primary" id="nextBtn">Next Step →</button>
+        <button class="btn btn-ghost" id="playBtn">▶ Play</button>
+        <button class="btn btn-ghost" id="pauseBtn">Ⅱ Pause</button>
+        <button class="btn btn-ghost" id="restartBtn">↺ Restart</button>
+      </div>
+      <ol id="stepList" class="step-list"><li>Enter a string, then press Next Step or Play.</li></ol>
+    </section>
+
+    <section class="panel table-panel">
+      <div class="panel-head"><div><p class="eyebrow">05 / TRANSITION FUNCTION</p><h2>Transition table</h2></div><span class="mini-tag">δ(STATE, INPUT)</span></div>
+      <div class="table-wrap"><table><thead><tr><th>Present state</th><th>Input 0</th><th>Input 1</th></tr></thead><tbody id="transitionTable"></tbody></table></div>
+      <p class="table-note">Each cell shows the next state for the given current state and input symbol.</p>
+      <div class="transition-details">
+        <div class="details-heading"><div><p class="eyebrow">DETAILED EXPLANATION</p><h3>Transition functions, step by step</h3></div><span class="mini-tag">δ(STATE, INPUT) = NEXT STATE</span></div>
+        <p class="details-intro">The transition function tells us which state the DFA moves to when it reads an input symbol. Read each line as: current state + input symbol → next state.</p>
+        <div id="transitionDetails" class="transition-function-list"></div>
+        <p id="finalStateExplanation" class="final-state-explanation"></p>
+      </div>
+    </section>
+
+    <section class="bottom-grid">
+      <article class="panel mini-panel"><p class="eyebrow">WHAT IS A DFA?</p><h2>One input, one next state.</h2><p>A Deterministic Finite Automaton is a machine that reads an input string symbol by symbol and changes states according to its transition function.</p></article>
+      <article class="panel mini-panel"><p class="eyebrow">HOW TO USE</p><h2>Run the simulation</h2><ol><li>Type a DFA rule such as “String starting with 11”.</li><li>Enter a string made of 0s and 1s.</li><li>Press Next Step to follow each move.</li><li>Check whether the final state is accepting.</li></ol></article>
+    </section>
+    <footer>FA LAB · Finite Automata Simulator · HTML + CSS + JavaScript</footer>
+  </main>
+</body>
+</html>
